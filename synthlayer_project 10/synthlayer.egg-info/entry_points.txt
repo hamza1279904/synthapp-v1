@@ -1,0 +1,2 @@
+[console_scripts]
+synthlayer = synthlayer.cli:main

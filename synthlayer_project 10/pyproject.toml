@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synthlayer"
+version = "0.10.0"
+description = "Local-first privacy proxy for running AI analytics on sensitive tabular data"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+    "duckdb>=0.10",
+    "sqlglot>=23.0",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+ui = [
+    "streamlit>=1.32",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+synthlayer = "synthlayer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["synthlayer*"]
